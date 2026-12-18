@@ -1,5 +1,0 @@
-return {
-    {
-        "psliwka/vim-smoothie",
-    }
-}

@@ -1,0 +1,9 @@
+[soe][Limiter#0]
+alrKnee=6
+alrKneeSmooth=-10
+alrRelease=100
+attack=2
+gainBoost=false
+oversampling=21
+release=10
+threshold=-1

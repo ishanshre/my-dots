@@ -1,0 +1,4 @@
+*.bak
+*.backup.*
+*.log
+fish/fish_variables*

@@ -1,49 +1,29 @@
-# Hyprland-dots
-Hyprland configuration after Vanilla Arch Linux Installation
+# dotfiles
 
-## You can go to ```github.com/ishanshre/archlinux-setup``` for fresh arch linux installation
+My Linux (CachyOS + niri) config backup. Everything lives in `configs/`, one folder per app, mirroring `~/.config/<app>`.
 
-# After Fresh Arch Linux Installations:
-1. Update the system
-2. Install Git
-   ```$ sudo pacman -S git```
-3. Clone this repo
-   ```
-   $ git clone https://github.com/ishanshre/Hyprland-dots.git
-   $ cd Hyprland-dots
-   ```
+| Folder | App |
+|---|---|
+| `niri` | Wayland compositor (split into `cfg/*.kdl`) |
+| `noctalia` | Shell / bar |
+| `nvim` | Neovim (LazyVim) |
+| `fish` | Fish shell |
+| `starship.toml` | Prompt |
+| `alacritty` | Terminal |
+| `zellij`, `tuios` | Multiplexers |
+| `lazygit`, `micro`, `umbriel` | Tools / editors |
+| `easyeffects`, `dconf` | Audio, GNOME settings (`dconf load / < configs/dconf/user`) |
+| `rog`, `environment.d`, `mimeapps.list`, `git`, `gitconfig` | Misc system/user config |
 
-4. Install Paru package (Chaotic Repo must be enabled)
-   ```$ sudo pacman -S paru-bin ```
-5. Run the hyprland script
-   ```
-   $ chmod +x hyprland.sh
-   $ ./hyprland.sh
-   ```
+## Restore
 
-6. Copy .config folder from clone repo to your home directory
-   ```$ cp -rf ~/Hyprland-dots/.config ~/```
-7. To change default shell to fish shell
-   ```$ chsh -s /usr/bin/zsh $USER```
-8.  Reboot the System
-   
+```sh
+git clone https://github.com/ishanshre/Hyprland-dots.git ~/my-dots
+cd ~/my-dots/configs
+for d in */ ; do ln -sfn "$PWD/${d%/}" ~/.config/"${d%/}"; done
+ln -sf "$PWD/starship.toml" ~/.config/starship.toml
+ln -sf "$PWD/mimeapps.list" ~/.config/mimeapps.list
+ln -sf "$PWD/gitconfig" ~/.gitconfig   # re-add your user.email
+```
 
-# My Setup Info
-    OS: Arch Linux
-    Kernel: linux-lts
-    Shell: Zsh (https://www.zsh.org/)
-    ZSH Shell Theme: Configured using zinit plugin manager
-    Desktop Environment: Hyprland (https://hyprland.org/)
-    Status Pannel: Waybar (https://github.com/Alexays/Waybar)
-    Application Menu: Rofi Menu (Catppuccin-mocha theme) (https://github.com/davatorium/rofi)
-    Power Menu: Rofi Power Menu (https://github.com/jluttine/rofi-power-menu)
-    Theme: Sweet
-    Icons: Sweet-Red
-    Terminal: Alacritty (https://github.com/alacritty/alacritty)
-    Font: Comic Sans MS
-    File Manager: Thunar, Yazi
-    Image Viewer: Viewnior
-    Office: Libre Office
-    Code Editor: Neovim and Vscode
-
-## Hyprland Config taken from @JaKooLit (https://github.com/JaKooLit/Hyprland-Dots/tree/main/config/hypr)
+Back up your existing `~/.config/<app>` folders first. The loop replaces them with symlinks.
