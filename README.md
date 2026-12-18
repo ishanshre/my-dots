@@ -1,29 +1,24 @@
 # dotfiles
 
-My Linux (CachyOS + niri) config backup. Everything lives in `configs/`, one folder per app, mirroring `~/.config/<app>`.
+My config backup, cleaned up for macOS. Everything lives in `configs/`, one folder per app, mirroring `~/.config/<app>`.
 
 | Folder | App |
 |---|---|
-| `niri` | Wayland compositor (split into `cfg/*.kdl`) |
-| `noctalia` | Shell / bar |
 | `nvim` | Neovim (LazyVim) |
-| `fish` | Fish shell |
+| `fish` | Fish shell (portable: Linux + macOS) |
 | `starship.toml` | Prompt |
 | `alacritty` | Terminal |
 | `zellij`, `tuios` | Multiplexers |
-| `lazygit`, `micro`, `umbriel` | Tools / editors |
-| `easyeffects`, `dconf` | Audio, GNOME settings (`dconf load / < configs/dconf/user`) |
-| `rog`, `environment.d`, `mimeapps.list`, `git`, `gitconfig` | Misc system/user config |
+| `micro`, `umbriel`, `umbriel_back` | Editors / tools |
+| `git`, `gitconfig` | Git config |
 
-## Restore
+## Restore (copy, no symlinks)
 
 ```sh
-git clone https://github.com/ishanshre/Hyprland-dots.git ~/my-dots
-cd ~/my-dots/configs
-for d in */ ; do ln -sfn "$PWD/${d%/}" ~/.config/"${d%/}"; done
-ln -sf "$PWD/starship.toml" ~/.config/starship.toml
-ln -sf "$PWD/mimeapps.list" ~/.config/mimeapps.list
-ln -sf "$PWD/gitconfig" ~/.gitconfig   # re-add your user.email
+cd configs
+cp fish/config.fish ~/.config/fish/
+cp starship.toml ~/.config/starship.toml
+cp -R zellij ~/.config/zellij
+mkdir -p ~/.config/git && cp git/ignore ~/.config/git/ignore
+cp gitconfig ~/.gitconfig   # then: git config --global user.email <you>
 ```
-
-Back up your existing `~/.config/<app>` folders first. The loop replaces them with symlinks.

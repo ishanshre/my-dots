@@ -29,14 +29,25 @@ alias dcp="docker compose ps"
 alias dcl="docker compose logs -f --tail=100"
 
 
-set -x LD_LIBRARY_PATH /home/ishan/.local/lib/arch-mojo $LD_LIBRARY_PATH
-set -x PATH $PATH /home/ishan/.modular/bin
-set -x PATH $PATH /home/ishan/.lmstudio/bin
-
-set -x GIT_SSH_KEY (awk '{printf "%s\\n",$0}' ~/.ssh/id_ed25519)
 set -x DOCKER_BUILDKIT 1
-set -x GIT_SSH_KEY_PATH /home/ishan/.ssh/id_ed25519_no_passphrase
-set -U fish_user_paths /home/ishan/.local/bin
+
+# Homebrew (macOS)
+if test -x /opt/homebrew/bin/brew
+    eval (/opt/homebrew/bin/brew shellenv)
+end
+
+# Linux-only
+if test (uname) = Linux
+    set -x LD_LIBRARY_PATH $HOME/.local/lib/arch-mojo $LD_LIBRARY_PATH
+    fish_add_path $HOME/.modular/bin
+    fish_add_path $HOME/.lmstudio/bin
+end
+
+if test -f ~/.ssh/id_ed25519_no_passphrase
+    set -x GIT_SSH_KEY_PATH $HOME/.ssh/id_ed25519_no_passphrase
+end
+
+fish_add_path $HOME/.local/bin
 
 if set -q ZELLIJ
     function __zellij_preexec --on-event fish_preexec
@@ -56,7 +67,3 @@ if set -q ZELLIJ
     end
 end
 fish_add_path $HOME/.cargo/bin
-
-
-# Added by Antigravity CLI installer
-set -gx PATH "/home/ishan/.local/bin" $PATH

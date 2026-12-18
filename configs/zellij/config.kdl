@@ -206,7 +206,7 @@ plugins {
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
-    zjstatus location="file:/home/ishan/.config/zellij/plugins/zjstatus.wasm" {
+    zjstatus location="file:~/.config/zellij/plugins/zjstatus.wasm" {
         border_enabled false
         command_host_command "uname -n"
         command_host_format "{stdout}"
@@ -302,7 +302,7 @@ default_layout "terminal"
 // The folder in which Zellij will look for themes
 // (Requires restart)
 // 
-theme_dir "/home/ishan/.config/zellij/themes"
+// theme_dir defaults to ~/.config/zellij/themes
  
 // Toggle enabling the mouse mode.
 // On certain configurations, or terminals this could
